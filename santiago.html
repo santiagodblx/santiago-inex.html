@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jogo da adivinhaçao</title>
+</head>
+<body>
+    <h1> acerte o numero!</h1>
+    <p>escolhi um numero entre 1 e 10.</p>
+    <input type="Number" id="palpite" placeholder="digite seu palpite">
+    <button onclick="verificar()">verificar</button>
+    <P id="resultado"></P>
+    <script>
+        let numeroSecreto = Math.floor(Math.random() * 10) + 1;
+         
+        function verificar() {
+            let palpite = Number(document.getElementById("palpite").value);
+            
+            if (palpite == numeroSecreto) {
+                document.getElementById("resultado").innerHTML = "voce acertou!";
+             } else if (palpite > numeroSecreto) {                 
+                document.getElementById("resultado").innerHTML = "tente um numero menor!";
+               }  else {
+                    document.getElementById("resultado").innerHTML = "tente um numero maior!";
+        }
+        }
+    </script>
+</body>
+</html>
